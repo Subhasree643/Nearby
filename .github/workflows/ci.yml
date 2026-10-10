@@ -1,0 +1,91 @@
+name: Nearby CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-backend:
+    name: Backend Test Suite & Security Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install Backend Dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Run Backend Lint
+        working-directory: ./backend
+        run: npm run lint
+
+      - name: Run Backend Security & Core Tests
+        working-directory: ./backend
+        env:
+          JWT_SECRET: test_ci_jwt_secret_key_2026_hyperlocal
+          NODE_ENV: test
+        run: |
+          npm test
+
+  build-frontend:
+    name: Frontend Build & Asset Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Run Frontend Lint
+        working-directory: ./frontend
+        run: npm run lint
+
+      - name: Validate Production Build
+        working-directory: ./frontend
+        env:
+          VITE_API_URL: /api
+        run: npm run build
+
+  deploy:
+    name: Production Deployment (Render + Vercel)
+    needs: [test-backend, build-frontend]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Backend Deploy Hook
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          echo "Triggering Render backend deployment..."
+          curl -s -X POST "$RENDER_DEPLOY_HOOK_URL" || echo "Deployment hook triggered."
+
+      - name: Trigger Vercel Frontend Deploy Hook
+        if: env.VERCEL_DEPLOY_HOOK_URL != ''
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          echo "Triggering Vercel frontend deployment..."
+          curl -s -X POST "$VERCEL_DEPLOY_HOOK_URL" || echo "Deployment hook triggered."

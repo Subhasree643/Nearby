@@ -1,0 +1,18 @@
+{
+  "name": "Nearby - Hyperlocal Delivery",
+  "short_name": "Nearby",
+  "description": "Production-ready hyperlocal delivery, live GPS tracking and errand dispatch platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06b6d4",
+  "background_color": "#12141A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

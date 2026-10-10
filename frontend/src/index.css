@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white dark:bg-[#12141A] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-400 transition-colors duration-200;
+  }
+
+  h1, h2, h3, .font-serif-title {
+    @apply tracking-tight;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #2E3340;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3D4454;
+}
+
+/* Glassmorphic & Shadow utility classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #E2E8F0;
+}
+.dark .glass-panel {
+  background: rgba(31, 34, 43, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #2E3340;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #E2E8F0;
+}
+.dark .glass-nav {
+  background: rgba(18, 20, 26, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #2E3340;
+}
+
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+.dark .glass-card {
+  background: #1F222B;
+  border: 1px solid #2E3340;
+}
+
+/* Glow & Beam Animations */
+.pulsing-dot {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+
+/* Custom Interactive Cursor in Vibrant Aqua (Strictly non-blocking) */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: #06B6D4;
+  border-radius: 50%;
+  pointer-events: none !important;
+  user-select: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+  box-shadow: 0 0 12px #06B6D4;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(6, 182, 212, 0.45);
+  border-radius: 50%;
+  pointer-events: none !important;
+  user-select: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-cursor-ring.hovering {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(6, 182, 212, 0.85);
+  background-color: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.4);
+}
+
+/* Pill badge styling */
+.badge-pill {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+}
+
+/* Hero gradient overlays in Aqua */
+.hero-radial-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.18) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 70%);
+}
+
+.hero-mesh-dark {
+  background-color: #12141A;
+  background-image: 
+    radial-gradient(at 18% 20%, rgba(22, 24, 31, 1) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(31, 34, 43, 0.8) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(18, 20, 26, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(18, 20, 26, 1) 0px, transparent 50%);
+}
+
+/* ==========================================================================
+   DYNAMIC THEME COLOR PALETTE SYSTEM
+   Applies selected palette across all buttons, badges, glows, and accents
+   ========================================================================== */
+:root {
+  --color-primary: #06B6D4;
+  --color-primary-hover: #0891b2;
+  --color-primary-light: #ecfeff;
+  --color-primary-glow: rgba(6, 182, 212, 0.45);
+  --color-primary-rgb: 6, 182, 212;
+}
+
+[data-accent="teal"] {
+  --color-primary: #14B8A6;
+  --color-primary-hover: #0d9488;
+  --color-primary-light: #f0fdfa;
+  --color-primary-glow: rgba(20, 184, 166, 0.45);
+  --color-primary-rgb: 20, 184, 166;
+}
+
+[data-accent="emerald"] {
+  --color-primary: #10B981;
+  --color-primary-hover: #059669;
+  --color-primary-light: #ecfdf5;
+  --color-primary-glow: rgba(16, 185, 129, 0.45);
+  --color-primary-rgb: 16, 185, 129;
+}
+
+[data-accent="blue"] {
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563eb;
+  --color-primary-light: #eff6ff;
+  --color-primary-glow: rgba(59, 130, 246, 0.45);
+  --color-primary-rgb: 59, 130, 246;
+}
+
+[data-accent="indigo"] {
+  --color-primary: #6366F1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-light: #eef2ff;
+  --color-primary-glow: rgba(99, 102, 241, 0.45);
+  --color-primary-rgb: 99, 102, 241;
+}
+
+[data-accent="violet"] {
+  --color-primary: #8B5CF6;
+  --color-primary-hover: #7c3aed;
+  --color-primary-light: #f5f3ff;
+  --color-primary-glow: rgba(139, 92, 246, 0.45);
+  --color-primary-rgb: 139, 92, 246;
+}
+
+[data-accent="purple"] {
+  --color-primary: #A855F7;
+  --color-primary-hover: #9333ea;
+  --color-primary-light: #faf5ff;
+  --color-primary-glow: rgba(168, 85, 247, 0.45);
+  --color-primary-rgb: 168, 85, 247;
+}
+
+[data-accent="rose"] {
+  --color-primary: #F43F5E;
+  --color-primary-hover: #e11d48;
+  --color-primary-light: #fff1f2;
+  --color-primary-glow: rgba(244, 63, 94, 0.45);
+  --color-primary-rgb: 244, 63, 94;
+}
+
+[data-accent="orange"] {
+  --color-primary: #F97316;
+  --color-primary-hover: #ea580c;
+  --color-primary-light: #fff7ed;
+  --color-primary-glow: rgba(249, 115, 22, 0.45);
+  --color-primary-rgb: 249, 115, 22;
+}
+
+[data-accent="amber"] {
+  --color-primary: #F59E0B;
+  --color-primary-hover: #d97706;
+  --color-primary-light: #fffbeb;
+  --color-primary-glow: rgba(245, 158, 11, 0.45);
+  --color-primary-rgb: 245, 158, 11;
+}
+
+/* Seamless component color overrides for all dynamic theme colors */
+.bg-cyan-400,
+.bg-cyan-500,
+.bg-cyan-600 {
+  background-color: var(--color-primary) !important;
+}
+
+.hover\:bg-cyan-600:hover,
+.hover\:bg-cyan-500:hover,
+.hover\:bg-cyan-400:hover {
+  background-color: var(--color-primary-hover) !important;
+}
+
+.text-cyan-300,
+.text-cyan-400,
+.text-cyan-500,
+.text-cyan-600,
+.text-cyan-700 {
+  color: var(--color-primary) !important;
+}
+
+.hover\:text-cyan-400:hover,
+.hover\:text-cyan-500:hover,
+.hover\:text-cyan-600:hover {
+  color: var(--color-primary-hover) !important;
+}
+
+.border-cyan-400,
+.border-cyan-500,
+.border-cyan-600 {
+  border-color: var(--color-primary) !important;
+}
+
+.border-cyan-500\/10,
+.border-cyan-500\/20,
+.border-cyan-500\/30,
+.border-cyan-500\/40,
+.border-cyan-500\/50 {
+  border-color: rgba(var(--color-primary-rgb), 0.3) !important;
+}
+
+.bg-cyan-500\/5,
+.bg-cyan-500\/10,
+.bg-cyan-500\/20,
+.bg-cyan-500\/30,
+.bg-cyan-50 {
+  background-color: rgba(var(--color-primary-rgb), 0.12) !important;
+}
+
+.dark .bg-cyan-500\/10,
+.dark .bg-cyan-500\/20,
+.dark .bg-cyan-950\/30 {
+  background-color: rgba(var(--color-primary-rgb), 0.18) !important;
+}
+
+.ring-cyan-400,
+.ring-cyan-500,
+.ring-cyan-600 {
+  --tw-ring-color: var(--color-primary) !important;
+}
+
+.accent-cyan-500,
+.accent-cyan-600 {
+  accent-color: var(--color-primary) !important;
+}
+
+.focus\:border-cyan-500:focus,
+.focus\:border-cyan-400:focus {
+  border-color: var(--color-primary) !important;
+}
+
+.from-cyan-500,
+.from-cyan-600 {
+  --tw-gradient-from: var(--color-primary) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(var(--color-primary-rgb), 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.to-cyan-400,
+.to-cyan-500 {
+  --tw-gradient-to: var(--color-primary-hover) var(--tw-gradient-to-position) !important;
+}
+
+.shadow-cyan-glow,
+.shadow-aqua-glow {
+  box-shadow: 0 4px 20px 0 var(--color-primary-glow) !important;
+}
+
+.custom-cursor-dot {
+  background-color: var(--color-primary) !important;
+  box-shadow: 0 0 12px var(--color-primary) !important;
+}
+
+.custom-cursor-ring {
+  border-color: var(--color-primary) !important;
+}
+
